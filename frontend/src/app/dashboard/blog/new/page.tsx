@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
 import { BlogPostForm } from '../blog-post-form';
+import { fetchAdminBlogCategories } from '../data';
 
-export default function NewBlogPostPage() {
+export default async function NewBlogPostPage() {
+  const categories = (await fetchAdminBlogCategories()) ?? [];
   return (
     <div className='bg-background min-h-screen px-4 py-10 sm:px-6'>
       <div className='mx-auto max-w-3xl'>
@@ -19,7 +21,7 @@ export default function NewBlogPostPage() {
             <Link href='/dashboard/blog'>All posts</Link>
           </Button>
         </div>
-        <BlogPostForm mode='create' />
+        <BlogPostForm mode='create' categories={categories} />
       </div>
     </div>
   );
